@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Galaxia Animada 🚀</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: black;
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .contenido {
+        position: relative;
+        z-index: 1;
+        top: 30vh;
+    }
+
+    h1 {
+        font-size: 50px;
+        animation: brillo 2s infinite alternate;
+    }
+
+    @keyframes brillo {
+        from { text-shadow: 0 0 10px white; }
+        to { text-shadow: 0 0 30px cyan; }
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        background: cyan;
+        color: black;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.2);
+        background: white;
+    }
+
+    .mensaje {
+        margin-top: 20px;
+        font-size: 20px;
+        opacity: 0;
+        transition: 1s;
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="galaxia"></canvas>
+
+<div class="contenido">
+    <h1>Bienvenido al espacio 🚀</h1>
+    <button onclick="mostrar()">Tócame 😏</button>
+    <div class="mensaje" id="msg">I❤️U</div>
+</div>
+
+<script>
+    const canvas = document.getElementById("galaxia");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let estrellas = [];
+
+    for (let i = 0; i < 200; i++) {
+        estrellas.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2,
+            d: Math.random() * 1
+        });
+    }
+
+    function dibujar() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+
+        for (let i = 0; i < estrellas.length; i++) {
+            let e = estrellas[i];
+            ctx.moveTo(e.x, e.y);
+            ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2, true);
+        }
+
+        ctx.fill();
+        mover();
+    }
+
+    let angulo = 0;
+
+    function mover() {
+        angulo += 0.01;
+
+        for (let i = 0; i < estrellas.length; i++) {
+            let e = estrellas[i];
+            e.y += Math.cos(angulo + e.d) + 1 + e.r / 2;
+            e.x += Math.sin(angulo) * 0.5;
+
+            if (e.y > canvas.height) {
+                estrellas[i] = {
+                    x: Math.random() * canvas.width,
+                    y: 0,
+                    r: e.r,
+                    d: e.d
+                };
+            }
+        }
+    }
+
+    setInterval(dibujar, 33);
+
+    function mostrar() {
+        let m = document.getElementById("msg");
+        m.style.opacity = 1;
+    }
+</script>
+
+</body>
+</html>
